@@ -2,4 +2,5 @@ Welcome to the hierarchy-builder FAQ
 
 - I'm getting "Error: unable to graft this clause: no clause named compress:begin"
 
-  You need to do `From HB Require Import structures` before other files using HB
+  You need to require HB before other files using it. `From HB Require Import structures.` should be
+  the first line of every file.
