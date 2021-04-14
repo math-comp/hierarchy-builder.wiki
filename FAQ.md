@@ -8,3 +8,8 @@ Welcome to the hierarchy-builder FAQ
 - "Error: elpi: split-at run out of list items"
   
   Precise the types of the parameters and possibly add `#[key(T)]` attribute.
+
+- I'm getting "Error: You must declare the current class indt «axioms_» before indt «Blah.axioms_»"
+
+  You might need to amend your hierarchy with an explicit join. For a concrete illustration,
+  see [this issue](https://github.com/math-comp/hierarchy-builder/issues/225).
