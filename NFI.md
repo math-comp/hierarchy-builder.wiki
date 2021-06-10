@@ -2,7 +2,7 @@ Non Forgetful Inheritance is a very nasty problem which can arise if a hierarchy
 HB is capable of detecting the problem and, unless the `#[non_forgetful_inheritance]` attribute is passed, it refuses to declare
 instances which break the invariant. In some rare cases it may make sense to break the invariant locally, hence the reason of existance for the attribute.
 
-This problem was studied in this (paper)[https://math-comp.github.io/competing-inheritance-paths-in-dependent-type-theory/] in the
+This problem was studied in this [paper](https://math-comp.github.io/competing-inheritance-paths-in-dependent-type-theory/) in the
 context of functional analysis, here we describe it in a simpler, but more artificial, setting.
 
 ```coq
