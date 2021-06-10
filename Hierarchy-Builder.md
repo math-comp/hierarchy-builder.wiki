@@ -1,6 +1,4 @@
-# This Wiki
-
-We collect here common pitfalls and their solutions, patterns and tricks
+We collect here common pitfalls and their solutions, patterns and tricks.
 
 - Non Forgetful Inheritance
 - Feather Factories
