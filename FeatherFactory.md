@@ -4,10 +4,11 @@
   When the contents of a factory are just one lemma, the following trick
   may come handy.
 
-  We define a type "link" which is convertible to a new type T but
-  carries, as a dummy argument, a proof that T is linked to some known
-  type xT. We can then use "link" to transfer (copy) structure instances
-  across the link.
+  We define a type `link` which is convertible to a new type `T` but
+  carries, as a dummy argument, a proof that `T` is linked to some known
+  type `xT` which is supposedly equipped with some structure.
+  We can then use `link` to transfer (copy) structure instances for `xT` on
+  `T` across the link.
 
 ```coq
 From HB Require Import structures.
