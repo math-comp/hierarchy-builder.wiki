@@ -81,6 +81,9 @@ Since the structures `Mul` and `Sq` are somewhat related, since the operations o
 we should put them in the same hierarchy.
 
 ```coq
+From HB Require Import structures.
+Require Import ssreflect ssrfun ssrbool.
+
 Module GoodInheritance.
 
 HB.mixin Record HasMul T := {
