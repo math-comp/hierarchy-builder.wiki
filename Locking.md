@@ -67,3 +67,11 @@ Print new_concept.
 
 End FastFailure.
 ```
+
+`HB.lock` makes Coq definitions like HOL ones: their computations content is hidden behind an equation. In order to unlock all symbols in your goal, you can use the `unlock` generic lemma from `ssreflect`:
+
+```coq
+Canonical unlock_new_concept := Unlockable new_concept.unlock.
+```
+
+After this registration you can just `rewrite !unlock` to unlock all locked symbols, including `new_concept`.
