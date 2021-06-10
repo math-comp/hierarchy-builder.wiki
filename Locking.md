@@ -36,11 +36,16 @@ and module signatures to seal the body of a definition, keeping access to
 it via an equation.
 
 ```coq
+From HB Require Import structures.
+Require Import ssreflect ssrfun ssrbool.
+Require Import Arith.
+
 Module FastFailure.
 
 HB.lock Definition new_concept := 999999.
 
 Lemma test x : new_concept ^ x ^ new_concept = x ^ new_concept ^ new_concept.
+Proof.
 Time Fail reflexivity. (* takes 0s *)
 rewrite new_concept.unlock.
 Time Fail reflexivity. (* takes 7s, the original body is restored *)
