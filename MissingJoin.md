@@ -1,3 +1,7 @@
+A "missing join structure" makes certain unification problem fail in a tricky to understand way. Everything may work fine until you combine in the same statements two operations, and that fails mysteriously. HB detects that scenario an suggests to insert an intermediate structure.
+
+This is a synthetic example, and its corresponding fix. Later we show a real, but more involved, instance of the problem.
+
 ```coq
 From HB Require Import structures.
 
@@ -64,3 +68,9 @@ End GoodJoin.
 ```
 
 ![good join](https://github.com/gares/coqwshulk/raw/master/good_join.png)
+
+This problem arose in practice when porting the `coq-monae` project to HB
+
+![monae](https://raw.githubusercontent.com/affeldt-aist/monae/6fdc1deadd0045958136ed81bcbeae64922ca045/hier.png)
+
+As you may see, there is a missing join structure between nondetState and exceptStateRun.
