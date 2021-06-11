@@ -73,4 +73,4 @@ This problem arose in practice when porting the `coq-monae` project to HB
 
 ![monae](https://raw.githubusercontent.com/affeldt-aist/monae/6fdc1deadd0045958136ed81bcbeae64922ca045/hier.png)
 
-As you may see, there is a missing join structure between nondetState and exceptStateRun.
+As you may see, there is a missing join structure between nondetState and exceptStateRun (for example).
