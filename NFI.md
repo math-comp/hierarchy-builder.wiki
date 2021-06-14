@@ -118,3 +118,160 @@ Proof. by rewrite sq_mul. Qed.
 
 End GoodInheritance.
 ```
+
+## Example in Dioid
+
+We practically encountered the issue when developing the [Dioid library](https://github.com/math-comp/dioid)
+
+```Coq
+From HB Require Import structures.
+From mathcomp Require Import ssreflect ssrfun ssrbool eqtype choice order.
+
+Set Implicit Arguments.
+Unset Strict Implicit.
+Unset Printing Implicit Defensive.
+
+Declare Scope dioid_scope.
+Delimit Scope dioid_scope with D.
+Local Open Scope dioid_scope.
+
+Import Order.Theory.
+
+HB.mixin Record IsSemiRing R := {
+  zero : R;
+  one : R;
+  add : R -> R -> R;
+  mul : R -> R -> R;
+  adddA : associative add;
+  adddC : commutative add;
+  add0d : left_id zero add;
+  muldA : associative mul;
+  mul1d : left_id one mul;
+  muld1 : right_id one mul;
+  muldDl : left_distributive mul add;
+  muldDr : right_distributive mul add;
+  mul0d : left_zero zero mul;
+  muld0 : right_zero zero mul;
+}.
+
+HB.structure Definition SemiRing := { R of Choice R & IsSemiRing R }.
+
+Bind Scope dioid_scope with SemiRing.sort.
+Notation "0" := zero : dioid_scope.
+Infix "+" := (@add _) : dioid_scope.
+
+(* A dioid is an idempotent semiring. *)
+HB.mixin Record SemiRing_IsDioid D of SemiRing D := {
+  adddd : @idempotent D add;
+}.
+
+HB.structure Definition Dioid := { D of SemiRing_IsDioid D & SemiRing D }.
+
+(* It is equipped with a canonical (partial) order : a <= b when a + b = b *)
+Section DioidPOrder.
+
+Variable D : Dioid.type.
+
+Implicit Type a b : D.
+
+Definition le_dioid a b := a + b == b.
+
+Definition lt_dioid a b := (b != a) && le_dioid a b.
+
+Lemma lt_def_dioid a b : lt_dioid a b = (b != a) && le_dioid a b.
+Proof. by []. Qed.
+Lemma le_refl_dioid : reflexive le_dioid.
+Proof. by move=> a; rewrite /le_dioid adddd. Qed.
+
+Lemma le_anti_dioid : antisymmetric le_dioid.
+Proof.
+by move=> a b /andP[]; rewrite /le => /eqP ? /eqP; rewrite adddC => <-.
+Qed.
+
+Lemma le_trans_dioid : transitive le_dioid.
+Proof.
+move=> a b c; rewrite /le_dioid => /eqP H /eqP <-.
+by rewrite -[in X in _ == X]H adddA.
+Qed.
+
+Fact dioid_display : unit. Proof. by []. Qed.
+
+#[non_forgetful_inheritance]
+HB.instance Definition _ := Order.IsPOrdered.Build dioid_display D
+  lt_def_dioid le_refl_dioid le_anti_dioid le_trans_dioid.
+
+End DioidPOrder.
+```
+
+However, in the common case where the base type of a dioid has already an order, the above is creating a new one, often equal but not convertible. To fix the issue, we include the POrder structure in the Dioid structure.
+
+```Coq
+(* same code down to the SemiRing structure *)
+
+Fact dioid_display : unit. Proof. by []. Qed.
+
+HB.mixin Record SemiRing_IsDioid D
+         of SemiRing D & Order.POrder dioid_display D := {
+  adddd : @idempotent D add;
+  le_def : forall (a b : D), (a <= b)%O = (a + b == b)
+}.
+
+HB.structure Definition Dioid :=
+  { D of SemiRing_IsDioid D & SemiRing D & Order.POrder dioid_display D }.
+
+(* In case D has no predefined order, we can use a factory to build                                                                                                                       
+   the order and the dioid structures all at once. *)
+HB.factory Record Choice_IsDioid D of Choice D := {
+  zero : D;
+  one : D;
+  add : D -> D -> D;
+  mul : D -> D -> D;
+  adddA : associative add;
+  adddC : commutative add;
+  add0d : left_id zero add;
+  adddd : idempotent add;
+  muldA : associative mul;
+  mul1d : left_id one mul;
+  muld1 : right_id one mul;
+  muldDl : left_distributive mul add;
+  muldDr : right_distributive mul add;
+  mul0d : left_zero zero mul;
+  muld0 : right_zero zero mul;
+}.
+
+HB.builders Context D of Choice_IsDioid D.
+
+  HB.instance Definition _ := IsSemiRing.Build D
+    adddA adddC add0d muldA mul1d muld1 muldDl muldDr mul0d muld0.
+
+  Definition le_dioid a b := add a b == b :> [the Choice.type of D].
+
+  Definition lt_dioid a b := (b != a :> [the Choice.type of D]) && le_dioid a b.
+
+  Lemma lt_def_dioid a b : lt_dioid a b = (b != a) && le_dioid a b.
+  Proof. by []. Qed.
+
+  Lemma le_refl_dioid : reflexive le_dioid.
+  Proof. by move=> a; rewrite /le_dioid adddd. Qed.
+
+  Lemma le_anti_dioid : antisymmetric le_dioid.
+  Proof.
+  by move=> a b /andP[]; rewrite /le => /eqP ? /eqP; rewrite adddC => <-.
+  Qed.
+
+  Lemma le_trans_dioid : transitive le_dioid.
+  Proof.
+  move=> a b c; rewrite /le_dioid => /eqP H /eqP <-.
+  by rewrite -[in X in _ == X]H adddA.
+  Qed.
+
+  HB.instance Definition _ := Order.IsPOrdered.Build dioid_display D
+    lt_def_dioid le_refl_dioid le_anti_dioid le_trans_dioid.
+
+  Lemma le_def (a b : D) : (a <= b)%O = (add a b == b).
+  Proof. by []. Qed.
+
+  HB.instance Definition _ := SemiRing_IsDioid.Build D adddd le_def.
+
+HB.end.
+```
