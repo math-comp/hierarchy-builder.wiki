@@ -35,7 +35,7 @@ Note that, in order to typecheck `AbelianGrp_of_AddComoid T`, `T` must be an `Ad
 `HB.declare` takes care to interleave the postulation of section variable with the declaration of canonical instances, and as all other HB commands, desugars factories into mixins.
 
 Finally, code such as:
-```
+```coq
 Section Test.
 Variable T : AddComoid.type.
 ...
