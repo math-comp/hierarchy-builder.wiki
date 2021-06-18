@@ -40,4 +40,4 @@ Section Test.
 Variable T : AddComoid.type.
 ...
 ```
-works fine *unless* one tries to call `HB.instace` to enrich `T` further.
+works fine *unless* one tries to call `HB.instance` to enrich `T` further.
