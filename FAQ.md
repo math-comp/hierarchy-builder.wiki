@@ -13,3 +13,18 @@ Welcome to the hierarchy-builder FAQ
 
   You might need to amend your hierarchy with an explicit join. For a concrete illustration,
   see [this issue](https://github.com/math-comp/hierarchy-builder/issues/225). See also [this dedicated page](MissingJoin).
+
+- I'm getting
+  ```
+  Definition illtyped: In environment [...]
+  The term "id_phant" has type [...]
+  while it is expected to have type
+   "unify _ _ [Object] ?t (is_not_canonically_a [Structure])".
+  ```
+  It means Coq cannot find a `[Structure]` instance on `[Object]`.
+  Here are possible reasons:
+  - it is not declared,
+  - there is a declaration, but HB did not register it,
+  - it is declared and registered, but the containing module/file is not imported,
+  - the preconditions for the instance to hold are not fulfilled.
+  
