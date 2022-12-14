@@ -14,4 +14,4 @@ Note that the following code is not only more verbose
 HB.instance Definition _ : IsFoo R^o := IsFoo.Build R^o bli bla' blu.
 ```
 but also risky, since if one gets a piece wrong (here `bla'` is a non convertible term with the same type of
-`bla`, which is used in `IsFoo.Buil` for `R`) then inference problems will arise later.
+`bla`, which is used in `IsFoo.Build` for `R`) then inference problems will arise later.
